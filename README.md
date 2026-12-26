@@ -19,12 +19,14 @@ Manual and functional testing of a multi-step vehicle insurance quote, with focu
 |---|---|
 | Test cases | 22 (3 boundary, 8 positive, 11 negative) |
 | Executed: pass / fail | 20 / 2 (all 22 executed) |
-| Confirmed defects | 2 (1 Medium, 1 Low) |
+| Confirmed defects | 2 (both Medium) |
 | Other findings | BUG-03 (observation: a date of manufacture of 01/01/1900 is accepted, no lower limit) |
 
 ![Dashboard](docs/dashboard.png)
 
 The two defects: an insurant aged exactly 70 is rejected even though the message says "between 18 and 70" (BUG-02), and Next » advances through the tabs with required fields empty (BUG-01). The price table, which is the heart of the flow, loads normally with valid data, and the quote is sent successfully (TC-11, TC-12 and TC-19).
+
+**Why BUG-01 is Medium:** the form advances without validating required fields, so the price table never loads and the quote cannot be sent from that path. The user can work around it by going back and filling the fields.
 
 ## Repository structure
 ```
